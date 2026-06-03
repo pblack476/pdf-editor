@@ -470,6 +470,26 @@ class PDFDocument:
         self._commit_command(cmd)
         return a.xref
 
+    def move_annotation(self, n: int, xref: int,
+                        new_rect: "fitz.Rect") -> bool:
+        """Move/resize an annotation. No undo snapshot — caller manages undo."""
+        p = self.get_page(n)
+        if not p:
+            return False
+        for a in p.annots():
+            if a.xref == xref:
+                a.set_rect(new_rect)
+                a.update()
+                self.is_modified = True
+                return True
+        return False
+
+    def begin_cmd(self, description: str) -> "Command":
+        return self._begin_command(description)
+
+    def commit_cmd(self, cmd: "Command"):
+        self._commit_command(cmd)
+
     def update_annotation_content(self, n: int, xref: int,
                                    content: str) -> bool:
         p = self.get_page(n)
