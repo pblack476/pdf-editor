@@ -1,0 +1,6 @@
+PyQt6>=6.4.0
+PyMuPDF>=1.23.0
+pikepdf>=8.0.0
+Pillow>=10.0.0
+pytesseract>=0.3.10
+reportlab>=4.0.0
